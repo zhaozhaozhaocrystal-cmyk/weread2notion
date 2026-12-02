@@ -5,6 +5,10 @@ from weread2notion.cli import WEREAD_SKILL_VERSION, WeReadGatewayClient
 
 
 class WeReadGatewayClientUpgradeInfoTests(unittest.TestCase):
+    def setUp(self):
+        self.response = Mock()
+        self.response.raise_for_status.return_value = None
+
     @patch("weread2notion.cli.requests.Session")
     def test_upgrade_info_does_not_retry_successful_request(self, session_class):
         session = session_class.return_value
