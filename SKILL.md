@@ -1,7 +1,7 @@
 ---
 name: weread-skills
 description: 微信读书助手 — 搜索书籍、管理书架、查看笔记划线、浏览书评、阅读统计、发现推荐好书
-version: 1.0.4
+version: 1.0.6
 ---
 
 # WeRead — 微信读书助手
@@ -58,13 +58,13 @@ curl -X POST "https://i.weread.qq.com/api/agent/gateway" \
 **正确：业务参数平铺在 body 顶层。**
 
 ```json
-{"api_name":"/user/notebooks","count":100,"skill_version":"1.0.4"}
+{"api_name":"/user/notebooks","count":100,"skill_version":"1.0.6"}
 ```
 
 **正确：下一页继续平铺 `lastSort`。**
 
 ```json
-{"api_name":"/user/notebooks","count":100,"lastSort":1516907353,"skill_version":"1.0.4"}
+{"api_name":"/user/notebooks","count":100,"lastSort":1516907353,"skill_version":"1.0.6"}
 ```
 
 **错误：不要把业务参数包在 `params` 内。**
