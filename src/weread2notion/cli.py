@@ -35,7 +35,7 @@ weread = None
 load_dotenv()
 WEREAD_URL = "https://weread.qq.com/"
 WEREAD_GATEWAY_URL = "https://i.weread.qq.com/api/agent/gateway"
-WEREAD_SKILL_VERSION = "1.0.5"
+WEREAD_SKILL_VERSION = "1.0.6"
 NOTION_VERSION = "2026-03-11"
 BOOKMARK_CALLOUT_ICON = "〰️"
 NOTE_CALLOUT_ICON = "✍️"
@@ -154,10 +154,16 @@ class WeReadGatewayClient:
         response = self.session.post(WEREAD_GATEWAY_URL, json=payload, timeout=30)
         response.raise_for_status()
         data = response.json()
-        if data.get("upgrade_info"):
-            raise Exception(f"微信读书 skill 需要升级: {data.get('upgrade_info')}")
         if data.get("errcode", 0) != 0:
             raise Exception(f"微信读书 Gateway 请求失败: {api_name}, errcode={data.get('errcode')}, response={data}")
+        upgrade_info = data.get("upgrade_info")
+        if upgrade_info:
+            message = upgrade_info.get("message") if isinstance(upgrade_info, dict) else str(upgrade_info)
+            logging.warning(
+                "微信读书 Gateway 提示 Skill 有新版本：%s。当前请求已正常处理，不要重试本次请求；"
+                "请先完成当前同步任务，再升级 Skill。",
+                message or upgrade_info,
+            )
         return data
 
 
